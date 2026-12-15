@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070708">
+  <meta name="description" content="A reusable ecommerce component catalog built from Vinit Singh's real homepage, collection and product-page work.">
+  <title>Vinit Component Organon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#catalog" aria-label="Vinit Component Organon home">
+      <span class="brand-mark">VO</span>
+      <span><b>Component Organon</b><small>Vinit Singh · Troopod</small></span>
+    </a>
+    <div class="top-actions">
+      <div class="viewport-toggle" role="group" aria-label="Preview viewport">
+        <button class="viewport-btn is-active" data-viewport="desktop">Desktop</button>
+        <button class="viewport-btn" data-viewport="mobile">Mobile</button>
+      </div>
+      <button class="plain-btn" id="openAbout">About the library</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" id="catalog">
+      <div class="intro-copy">
+        <p class="eyebrow">A working library of shipped ecommerce UI</p>
+        <h1>Choose the component.<br><em>Take the code.</em></h1>
+        <p class="intro-note">Browse reusable patterns extracted from Vinit's real homepage, collection-page and PDP work across Durex, Mia, Fableroom, GIVA, Saucery, VGR and more.</p>
+      </div>
+      <div class="intro-stats" aria-label="Catalog summary">
+        <div><strong id="patternCount">64</strong><span>Patterns</span></div>
+        <div><strong>13</strong><span>Groups</span></div>
+        <div><strong>10</strong><span>Source builds</span></div>
+      </div>
+    </section>
+
+    <section class="control-deck" aria-label="Catalog controls">
+      <label class="searchbox">
+        <span>Search</span>
+        <input id="searchInput" type="search" placeholder="Try “add to cart”, “Mia”, “mobile”, “trust”…" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="page-filters" role="group" aria-label="Filter by page type">
+        <button class="page-filter is-active" data-page="All">All pages</button>
+        <button class="page-filter" data-page="Homepage">Homepage</button>
+        <button class="page-filter" data-page="Collection">Collection</button>
+        <button class="page-filter" data-page="PDP">Product page</button>
+        <button class="page-filter" data-page="Cart">Cart & checkout</button>
+      </div>
+    </section>
+
+    <div class="catalog-shell">
+      <aside class="category-rail">
+        <div class="rail-head">
+          <span>Component groups</span>
+          <b id="visibleCount">64</b>
+        </div>
+        <nav id="categoryNav" aria-label="Component categories"></nav>
+        <div class="rail-source">
+          <span class="source-pulse"></span>
+          <p><b>Source-led</b><br>Every pattern is tied to a real Vinit build.</p>
+        </div>
+      </aside>
+
+      <section class="catalog-content">
+        <div class="result-bar">
+          <div>
+            <p id="resultKicker">All components</p>
+            <h2 id="resultTitle">The complete catalog</h2>
+          </div>
+          <button class="reset-btn" id="resetFilters">Reset filters</button>
+        </div>
+        <div class="component-grid" id="componentGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span>0 matches</span>
+          <h3>No component fits that search.</h3>
+          <button id="emptyReset">Show the complete catalog</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div>
+      <b>Vinit Component Organon</b>
+      <p>A reusable front-end catalog built from shipped design systems.</p>
+    </div>
+    <a href="https://vinitsingh-del.github.io/DESIGN-ORGANON/" target="_blank" rel="noreferrer">Open Design Organon</a>
+  </footer>
+
+  <div class="drawer" id="detailDrawer" aria-hidden="true">
+    <button class="drawer-backdrop" id="closeBackdrop" aria-label="Close component details"></button>
+    <section class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-top">
+        <div>
+          <p id="drawerMeta"></p>
+          <h2 id="drawerTitle"></h2>
+        </div>
+        <button class="close-btn" id="closeDrawer" aria-label="Close">Close</button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-preview-wrap">
+          <div class="drawer-preview-head">
+            <span>Live preview</span>
+            <div class="viewport-toggle compact" role="group" aria-label="Detail preview viewport">
+              <button class="detail-view-btn is-active" data-detail-view="desktop">Desktop</button>
+              <button class="detail-view-btn" data-detail-view="mobile">Mobile</button>
+            </div>
+          </div>
+          <div class="drawer-preview desktop" id="drawerPreview"></div>
+          <div class="origin-card">
+            <div><small>Origin project</small><b id="originProject"></b></div>
+            <a id="originLink" target="_blank" rel="noreferrer">View source build</a>
+          </div>
+        </div>
+        <div class="code-panel">
+          <div class="code-tabs" role="tablist" aria-label="Code format">
+            <button class="code-tab is-active" data-code-tab="html">HTML</button>
+            <button class="code-tab" data-code-tab="css">CSS</button>
+            <button class="code-tab" data-code-tab="js">JavaScript</button>
+            <button class="copy-btn" id="copyCode">Copy code</button>
+          </div>
+          <pre><code id="codeOutput"></code></pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="about-modal" id="aboutModal" aria-hidden="true">
+    <button class="about-backdrop" id="aboutBackdrop" aria-label="Close about dialog"></button>
+    <section role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <button class="about-close" id="aboutClose">Close</button>
+      <p class="eyebrow">How this catalog works</p>
+      <h2 id="aboutTitle">Not inspiration.<br><em>Reusable evidence.</em></h2>
+      <p>Each entry is a component pattern reconstructed from Vinit's actual ecommerce builds. Use the page filters to narrow the context, switch the preview between desktop and mobile, then copy the implementation code.</p>
+      <div class="about-grid">
+        <div><b>1</b><span>Choose a component group</span></div>
+        <div><b>2</b><span>Compare project variants</span></div>
+        <div><b>3</b><span>Preview both breakpoints</span></div>
+        <div><b>4</b><span>Copy HTML, CSS and JS</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Code copied</div>
+  <script src="./app.js"></script>
+</body>
+</html>
