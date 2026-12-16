@@ -15,7 +15,7 @@ for(const k of fields){
  el.onchange=render
 }
 for(const v of ['','PDP','Collection','Home']){
- const b=document.createElement('button');b.textContent=v||'All pages';b.value=v;b.onclick=()=>{page=v;render()};$('nav').append(b)
+ const b=document.createElement('button');b.textContent=(v||'All pages')+' · '+rows.filter(x=>!v||x.page===v).length;b.value=v;b.onclick=()=>{page=v;render()};$('nav').append(b)
 }
 function render(){
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.value===page))
@@ -25,7 +25,7 @@ function render(){
  for(const x of hits){
  const el=document.createElement('article');el.innerHTML='<em></em><h2></h2><p></p><div><small></small><a target="_blank" rel="noopener noreferrer">Open source ↗</a></div>'
  for(const [k,v] of Object.entries({em:x.industry+' · '+x.page,h2:x.element,p:x.build,small:x.brand}))el.querySelector(k).textContent=v
- el.querySelector('a').href=x.url;$('main').append(el)
+ el.querySelector('a').href=x.url;el.querySelector('small').textContent+=' · '+x.id;$('main').append(el)
  }
  if(!hits.length)$('main').textContent='No matches. Reset filters to browse all sources.'
 }
