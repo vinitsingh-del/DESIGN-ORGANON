@@ -1,95 +1,15 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#050506">
-  <meta name="description" content="The exhaustive catalog of Vinit Singh's actual published designs and every reusable Shopify storefront component.">
-  <title>Vinit Component Organon — Actual Design Library</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-  <div class="noise" aria-hidden="true"></div>
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="Vinit Component Organon home">
-      <span class="brand-mark">VC</span>
-      <span><b>Vinit Component Organon</b><small>Actual work. Complete Shopify system.</small></span>
-    </a>
-    <nav class="view-tabs" aria-label="Catalog views">
-      <button class="view-tab is-active" data-view="designs">Actual Designs <b>61</b></button>
-      <button class="view-tab" data-view="components">Shopify Components <b id="navComponentCount">0</b></button>
-      <button class="view-tab" data-view="kits">Page Kits <b>9</b></button>
-    </nav>
-    <a class="source-link" href="https://vinitsingh-del.github.io/DESIGN-ORGANON/#designs-created" target="_blank" rel="noreferrer">Source Organon</a>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="hero-kicker"><span></span>Evidence library · refreshed from Design Organon</div>
-      <h1>Every design.<br><em>Every storefront part.</em></h1>
-      <p>This is no longer a sample gallery. It is the complete, searchable index of Vinit's published work—using the actual project captures—and a production map of everything a Shopify storefront can contain.</p>
-      <div class="hero-stats">
-        <div><strong>61</strong><span>Actual published designs</span></div>
-        <div><strong>61</strong><span>Original design captures</span></div>
-        <div><strong id="heroComponentCount">0</strong><span>Shopify components</span></div>
-        <div><strong>9</strong><span>Full page kits</span></div>
-      </div>
-    </section>
-
-    <section class="control-deck" aria-label="Catalog controls">
-      <label class="searchbox">
-        <span>Search everything</span>
-        <input id="searchInput" type="search" placeholder="Durex, PDP, add to cart, filters, hero, Mia…" autocomplete="off">
-        <kbd>/</kbd>
-      </label>
-      <div class="filter-row" id="quickFilters" role="group" aria-label="Quick filters"></div>
-      <button class="reset-btn" id="resetFilters">Reset</button>
-    </section>
-
-    <section class="workspace">
-      <aside class="side-rail">
-        <div class="rail-label"><span id="railTitle">Design families</span><b id="visibleCount">61</b></div>
-        <nav id="railNav" aria-label="Catalog categories"></nav>
-        <div class="evidence-note">
-          <i></i>
-          <div><b>Actual-source rule</b><p>Every visual shown comes directly from the 61 Design Organon captures and opens its original published build.</p></div>
-        </div>
-      </aside>
-
-      <div class="catalog-area">
-        <div class="section-head">
-          <div><p id="resultKicker">61 verified project captures</p><h2 id="resultTitle">The complete design archive</h2></div>
-          <div class="display-toggle" role="group" aria-label="Display density">
-            <button class="density-btn is-active" data-density="grid">Grid</button>
-            <button class="density-btn" data-density="compact">Compact</button>
-          </div>
-        </div>
-        <div id="catalogGrid" class="design-grid"></div>
-        <div class="empty-state" id="emptyState" hidden><b>0</b><h3>No match in this view.</h3><button id="emptyReset">Show everything</button></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div><b>Vinit Component Organon</b><p>61 actual projects · exhaustive Shopify UI architecture · reusable implementation guidance.</p></div>
-    <div class="footer-links"><a href="https://vinitsingh-del.github.io/DESIGN-ORGANON/" target="_blank" rel="noreferrer">Design Organon</a><a href="https://github.com/vinitsingh-del/DESIGN-ORGANON/tree/main/component-organon" target="_blank" rel="noreferrer">GitHub source</a></div>
-  </footer>
-
-  <div class="drawer" id="detailDrawer" aria-hidden="true">
-    <button class="drawer-backdrop" id="drawerBackdrop" aria-label="Close details"></button>
-    <section class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-      <header class="drawer-head">
-        <div><p id="drawerKicker"></p><h2 id="drawerTitle"></h2></div>
-        <button id="closeDrawer" class="close-btn">Close</button>
-      </header>
-      <div id="drawerContent" class="drawer-content"></div>
-    </section>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
-  <script src="./app.js"></script>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Components · Vinit Component Organon</title>
+<link rel="stylesheet" href="styles.css">
+<header><a href="./"><b>VO</b> Component Organon</a><div class="toggle"><button data-width="desktop" class="on">Desktop</button><button data-width="mobile">Mobile</button></div></header>
+<main>
+<h1>Shopify <span>Components</span><i>.</i></h1>
+<div id="count"></div>
+<section><input type="search" aria-label="Search components" placeholder="Search components or brands" id="query"><select id="page" aria-label="Page type"><option value="">All pages</option><option>Product</option><option>Collection</option><option>Homepage</option><option>Campaign</option></select><select id="brand" aria-label="Source build"><option value="">All builds</option></select><button id="reset">Reset</button></section>
+<div class="layout"><nav aria-label="Component families"></nav><div class="results"><h2></h2><div id="grid"></div><button id="more">Show more</button></div></div>
+</main>
+<dialog><div class="row"><h2 id="title"></h2><button id="close">Close</button></div><div id="detail"></div><div class="row"><a id="source" target="_blank" rel="noopener">Original page</a><div class="toggle"><button data-width="desktop" class="on">Desktop</button><button data-width="mobile">Mobile</button></div></div>
+<p>Front-end extract · HTML and styles only. Connect store actions, product data and assets in your theme.</p>
+<div class="row"><select id="variant" aria-label="Switch example"></select><button id="copy">Copy HTML + CSS</button></div><pre></pre></dialog>
+<script src="library.js"></script><script src="app.js"></script></html>
