@@ -1,0 +1,35 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>India · Shopify Components</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:92%;max-width:1540px;background:#09090b;color:white;font:16px/1.4 Arial,sans-serif}header,section,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:24px 0;border-bottom:1px solid #333}a{color:#ffef50;text-decoration:none}h1{font-size:clamp(42px,6vw,88px);letter-spacing:-.07em;margin:28px 0 0;line-height:1.05}em{font-style:normal;color:#bb94ff}b{color:#ff5157}p,small{color:#bcbac5}section{background:#09090bf7;position:sticky;top:0;padding:16px 0}input,select,button{border:1px solid #38363f;border-radius:10px;background:#1b1b20;color:white;padding:13px;font:inherit;font-size:14px;min-width:0}select,button{cursor:pointer}input{flex:1}button:hover,a:hover,select:hover{border-color:#bb94ff;color:#bb94ff}nav{margin:10px 0 24px}nav button{padding:8px 16px;border-radius:30px}.on,.on:hover{background:#bb94ff;color:black}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(295px,100%),1fr));gap:14px;margin-bottom:65px}article{padding:20px;border:1px solid #323237;background:#151519;border-radius:16px;display:flex;flex-direction:column}article:hover{border-color:#bb94ff}h2{font-size:23px;letter-spacing:-.045em;margin:14px 0 6px}article p{margin:0 0 25px}article div{margin-top:auto;border-top:1px solid #333;padding-top:14px;display:flex;justify-content:space-between;gap:8px}small{font-size:14px}#total{font-weight:bold;margin-bottom:13px}@media(max-width:760px){section{gap:6px}input{flex-basis:100%}select{flex:1;max-width:47%}nav{flex-wrap:nowrap;overflow:auto}nav button{flex:none}header{font-size:14px}}
+</style>
+<header><a href="../index.html">Vinit Component Organon</a><strong>INDIA / IN</strong></header>
+<h1>Shopify <em>Components</em><b>.</b></h1>
+<p>India · 22 stores · 12 industries · 60 pages · 17 Dec 2026<br>Source index only. Build tags describe HTML patterns, not verified interactions or unique layouts.</p>
+<section><input aria-label="Search" placeholder="Search brand, component or build" type=search><select aria-label="Component family" id=element><option value="">All components</option></select><select aria-label="Industry" id=industry><option value="">All industries</option></select><select aria-label="Brand" id=brand><option value="">All brands</option></select><button id=reset>Reset</button></section>
+<nav></nav><div id=total aria-live=polite></div><main></main><script src="catalog.js"></script><script>
+const $=q=>document.querySelector(q), fields=['element','industry','brand'], query=$('input')
+let page=''
+for(const k of fields){
+ const el=$('#'+k)
+ for(const v of [...new Set(rows.map(x=>x[k]))].sort())el.add(new Option(v,v))
+ el.onchange=render
+}
+for(const v of ['','PDP','Collection','Home']){
+ const b=document.createElement('button');b.textContent=v||'All pages';b.value=v;b.onclick=()=>{page=v;render()};$('nav').append(b)
+}
+function render(){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.value===page))
+ const hits=rows.filter(x=>(!page||x.page===page)&&fields.every(k=>!$('#'+k).value||$('#'+k).value===x[k])&&query.value.toLowerCase().trim().split(/\s+/).every(t=>[x.brand,x.industry,x.element,x.build,x.page].join(' ').toLowerCase().includes(t))).sort((a,b)=>['PDP','Collection','Home'].indexOf(a.page)-['PDP','Collection','Home'].indexOf(b.page)||a.element.localeCompare(b.element))
+ $('#total').textContent=hits.length+' source matches · '+new Set(hits.map(x=>x.element)).size+' families · '+new Set(hits.map(x=>x.brand)).size+' brands'
+ $('main').replaceChildren()
+ for(const x of hits){
+ const el=document.createElement('article');el.innerHTML='<em></em><h2></h2><p></p><div><small></small><a target="_blank" rel="noopener noreferrer">Open source ↗</a></div>'
+ for(const [k,v] of Object.entries({em:x.industry+' · '+x.page,h2:x.element,p:x.build,small:x.brand}))el.querySelector(k).textContent=v
+ el.querySelector('a').href=x.url;$('main').append(el)
+ }
+ if(!hits.length)$('main').textContent='No matches. Reset filters to browse all sources.'
+}
+query.oninput=render
+$('#reset').onclick=()=>{page=query.value='';fields.forEach(k=>$('#'+k).value='');render()}
+render()
+</script></html>
