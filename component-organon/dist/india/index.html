@@ -1,35 +1,56 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>India · Shopify Components</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>India + US · Shopify Components</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;width:92%;max-width:1540px;background:#09090b;color:white;font:16px/1.4 Arial,sans-serif}header,section,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:24px 0;border-bottom:1px solid #333}a{color:#ffef50;text-decoration:none}h1{font-size:clamp(42px,6vw,88px);letter-spacing:-.07em;margin:28px 0 0;line-height:1.05}em{font-style:normal;color:#bb94ff}b{color:#ff5157}p,small{color:#bcbac5}section{background:#09090bf7;position:sticky;top:0;padding:16px 0}input,select,button{border:1px solid #38363f;border-radius:10px;background:#1b1b20;color:white;padding:13px;font:inherit;font-size:14px;min-width:0}select,button{cursor:pointer}input{flex:1}button:hover,a:hover,select:hover{border-color:#bb94ff;color:#bb94ff}nav{margin:10px 0 24px}nav button{padding:8px 16px;border-radius:30px}.on,.on:hover{background:#bb94ff;color:black}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(295px,100%),1fr));gap:14px;margin-bottom:65px}article{padding:20px;border:1px solid #323237;background:#151519;border-radius:16px;display:flex;flex-direction:column}article:hover{border-color:#bb94ff}h2{font-size:23px;letter-spacing:-.045em;margin:14px 0 6px}article p{margin:0 0 25px}article div{margin-top:auto;border-top:1px solid #333;padding-top:14px;display:flex;justify-content:space-between;gap:8px}small{font-size:14px}#total{font-weight:bold;margin-bottom:13px}@media(max-width:760px){section{gap:6px}input{flex-basis:100%}select{flex:1;max-width:47%}nav{flex-wrap:nowrap;overflow:auto}nav button{flex:none}header{font-size:14px}}
 </style>
-<header><a href="../index.html">Vinit Component Organon</a><strong>INDIA / IN</strong></header>
+<style>details{border-block:1px solid #36343d;padding:15px 0}summary{cursor:pointer;color:#ffeb59}#coverage{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:8px;margin:16px 0}#coverage button{text-align:left}#coverage small{display:block;margin-top:6px}header button{font-weight:bold}section{z-index:1}article h2{margin-bottom:8px}article p{font-size:15px}article small{font-size:13px}article div{flex-wrap:wrap}article{border-top:3px solid #a76ae9}article.us{border-top-color:#ff5a66}@media(max-width:760px){section{position:static}select{flex:1 1 44%}header{gap:15px}}</style>
+<header><a href="../">Vinit Component Organon</a><div id="market"></div></header>
 <h1>Shopify <em>Components</em><b>.</b></h1>
-<p>India · 22 stores · 12 industries · 60 pages · 17 Dec 2026<br>Source index only. Build tags describe HTML patterns, not verified interactions or unique layouts.</p>
-<section><input aria-label="Search" placeholder="Search brand, component or build" type=search><select aria-label="Component family" id=element><option value="">All components</option></select><select aria-label="Industry" id=industry><option value="">All industries</option></select><select aria-label="Brand" id=brand><option value="">All brands</option></select><button id=reset>Reset</button></section>
-<nav></nav><div id=total aria-live=polite></div><main></main><script src="catalog.js"></script><script>
-const $=q=>document.querySelector(q), fields=['element','industry','brand'], query=$('input')
-let page=''
-for(const k of fields){
- const el=$('#'+k)
- for(const v of [...new Set(rows.map(x=>x[k]))].sort())el.add(new Option(v,v))
- el.onchange=render
-}
-for(const v of ['','PDP','Collection','Home']){
- const b=document.createElement('button');b.textContent=(v||'All pages')+' · '+rows.filter(x=>!v||x.page===v).length;b.value=v;b.onclick=()=>{page=v;render()};$('nav').append(b)
+<p id="scope"></p>
+<details><summary>Coverage by component family · 69 requested</summary><p>Goal: 5 distinct builds from at least 3 industries per family. Counts below are source matches, not verified builds. No family has passed the full visual and interaction checks yet. Select a family to view its sources.</p><div id="coverage"></div></details>
+<section><input type=search placeholder="Search components, brands or IDs" aria-label="Search"><select id=family aria-label="Family"></select><select id=industry aria-label="Industry"></select><select id=brand aria-label="Brand"></select><button id=reset>Reset</button></section>
+<nav></nav><div id=total aria-live=polite></div><main></main>
+<script src="catalog.js"></script><script>
+const $=q=>document.querySelector(q),uniq=(a,k)=>new Set(a.map(x=>x[k])),keys=['family','industry','brand']
+let market=new URLSearchParams(location.search).get('market')||'IN',page=''
+if(!['IN','US','both'].includes(market))market='IN'
+function group(target,labels,cb){
+ for(const [key,label] of Object.entries(labels)){
+ let b=document.createElement('button');b.textContent=label;b.value=key;b.onclick=()=>cb(key);$(target).append(b)
+ }}
+group('#market',{IN:'India',US:'United States',both:'All markets'},k=>{market=k;history.replaceState(null,'','?market='+k);reset()})
+group('nav',{'':'All pages',PDP:'Product',Collection:'Collection',Home:'Home'},k=>{page=k;render()})
+function scoped(){return rows.filter(x=>market==='both'||x.market===market)}
+function reset(){
+ const data=scoped()
+ page=$('input').value=''
+ for(const k of keys){
+ const s=$('#'+k);s.replaceChildren(new Option({family:'All families',industry:'All industries',brand:'All brands'}[k],''))
+ for(const v of [...new Set([...(k==='family'?families:[]),...uniq(data,k)])].sort())s.add(new Option(v,v))
+ s.onchange=render
+ }
+ $('#scope').textContent=uniq(data,'brand').size+' stores · '+uniq(data,'industry').size+' industries · '+data.length+' HTML matches · 17 Dec 2026. Source links only. Build tags are provisional.'
+ $('#coverage').replaceChildren()
+ families.forEach(v=>{
+ const items=data.filter(x=>x.family===v),b=document.createElement('button')
+ b.textContent=v;const s=document.createElement('small')
+ s.textContent=items.length?items.length+' matches · '+uniq(items,'industry').size+' industries':'No source yet'
+ b.append(s);b.onclick=()=>{reset();$('#family').value=v;$('details').open=false;render()};$('#coverage').append(b)
+ })
+ render()
 }
 function render(){
+ document.querySelectorAll('header button').forEach(b=>b.classList.toggle('on',b.value===market))
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.value===page))
- const hits=rows.filter(x=>(!page||x.page===page)&&fields.every(k=>!$('#'+k).value||$('#'+k).value===x[k])&&query.value.toLowerCase().trim().split(/\s+/).every(t=>[x.brand,x.industry,x.element,x.build,x.page].join(' ').toLowerCase().includes(t))).sort((a,b)=>['PDP','Collection','Home'].indexOf(a.page)-['PDP','Collection','Home'].indexOf(b.page)||a.element.localeCompare(b.element))
- $('#total').textContent=hits.length+' source matches · '+new Set(hits.map(x=>x.element)).size+' families · '+new Set(hits.map(x=>x.brand)).size+' brands'
+ const hits=scoped().filter(x=>(!page||page===x.page)&&keys.every(k=>!$('#'+k).value||$('#'+k).value===x[k])&&$('input').value.trim().toLowerCase().split(/\s+/).every(t=>Object.values(x).join(' ').toLowerCase().includes(t))).sort((a,b)=>['PDP','Collection','Home'].indexOf(a.page)-['PDP','Collection','Home'].indexOf(b.page)||a.element.localeCompare(b.element)||a.build.localeCompare(b.build))
+ $('#total').textContent=hits.length+' matches · '+uniq(hits,'brand').size+' stores · '+uniq(hits,'industry').size+' industries'
  $('main').replaceChildren()
  for(const x of hits){
- const el=document.createElement('article');el.innerHTML='<em></em><h2></h2><p></p><div><small></small><a target="_blank" rel="noopener noreferrer">Open source ↗</a></div>'
- for(const [k,v] of Object.entries({em:x.industry+' · '+x.page,h2:x.element,p:x.build,small:x.brand}))el.querySelector(k).textContent=v
- el.querySelector('a').href=x.url;el.querySelector('small').textContent+=' · '+x.id;$('main').append(el)
+ const a=document.createElement('article');a.className=x.market.toLowerCase()
+ a.innerHTML='<em></em><h2></h2><p></p><div><small></small><a target="_blank" rel="noopener noreferrer">Open store page</a></div>'
+ for(const [k,v] of Object.entries({em:x.market+' · '+x.industry+' · '+x.page,h2:x.element,p:x.build,small:x.brand+' · '+x.id}))a.querySelector(k).textContent=v
+ a.querySelector('a').href=x.url;$('main').append(a)
  }
- if(!hits.length)$('main').textContent='No matches. Reset filters to browse all sources.'
+ if(!hits.length)$('main').textContent='No matching sources yet. Reset filters or switch markets.'
 }
-query.oninput=render
-$('#reset').onclick=()=>{page=query.value='';fields.forEach(k=>$('#'+k).value='');render()}
-render()
+$('input').oninput=render;$('#reset').onclick=reset;reset()
 </script></html>
