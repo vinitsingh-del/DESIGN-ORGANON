@@ -18,7 +18,7 @@ function group(target,labels,cb){
  let b=document.createElement('button');b.textContent=label;b.value=key;b.onclick=()=>cb(key);$(target).append(b)
  }}
 group('#market',{IN:'India',US:'United States',both:'All markets'},k=>{market=k;history.replaceState(null,'','?market='+k);reset()})
-group('nav',{'':'All pages',PDP:'Product',Collection:'Collection',Home:'Home'},k=>{page=k;render()})
+group('nav',{'':'All pages',PDP:'Product',Collection:'Collection',Home:'Home',...Object.fromEntries([...uniq(rows,'page')].filter(k=>!['Home','PDP','Collection'].includes(k)).map(k=>[k,k]))},k=>{page=k;render()})
 function scoped(){return rows.filter(x=>market==='both'||x.market===market)}
 function reset(){
  const data=scoped()
@@ -28,7 +28,7 @@ function reset(){
  for(const v of [...new Set([...(k==='family'?families:[]),...uniq(data,k)])].sort())s.add(new Option(v,v))
  s.onchange=render
  }
- $('#scope').textContent=uniq(data,'brand').size+' stores · '+uniq(data,'industry').size+' industries · '+data.length+' HTML matches · 17 Dec 2026. Source links only. Build tags are provisional.'
+ $('#scope').textContent=uniq(data,'brand').size+' stores · '+uniq(data,'industry').size+' industries · '+data.length+' HTML matches · '+families.filter(f=>data.some(x=>x.family===f)).length+'/69 families represented · 17 Dec 2026. Source links only. Tags are provisional; matches are not verified variations.'
  $('#coverage').replaceChildren()
  families.forEach(v=>{
  const items=data.filter(x=>x.family===v),b=document.createElement('button')
@@ -41,7 +41,7 @@ function reset(){
 function render(){
  document.querySelectorAll('header button').forEach(b=>b.classList.toggle('on',b.value===market))
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.value===page))
- const hits=scoped().filter(x=>(!page||page===x.page)&&keys.every(k=>!$('#'+k).value||$('#'+k).value===x[k])&&$('input').value.trim().toLowerCase().split(/\s+/).every(t=>Object.values(x).join(' ').toLowerCase().includes(t))).sort((a,b)=>['PDP','Collection','Home'].indexOf(a.page)-['PDP','Collection','Home'].indexOf(b.page)||a.element.localeCompare(b.element)||a.build.localeCompare(b.build))
+ const rank=[...new Set(['PDP','Collection','Home',...rows.map(x=>x.page)])];const hits=scoped().filter(x=>(!page||page===x.page)&&keys.every(k=>!$('#'+k).value||$('#'+k).value===x[k])&&$('input').value.trim().toLowerCase().split(/\s+/).every(t=>Object.values(x).join(' ').toLowerCase().includes(t))).sort((a,b)=>rank.indexOf(a.page)-rank.indexOf(b.page)||a.element.localeCompare(b.element)||a.build.localeCompare(b.build))
  $('#total').textContent=hits.length+' matches · '+uniq(hits,'brand').size+' stores · '+uniq(hits,'industry').size+' industries'
  $('main').replaceChildren()
  for(const x of hits){
